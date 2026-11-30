@@ -16,7 +16,7 @@ Application web d'une seule page pour gérer la liste de commande des consommabl
 - `logo.png` : logo KITVIA affiché dans l'en-tête et l'écran de connexion.
 - `firebase-config.js` : la configuration Firebase du projet (à remplir).
 - `firebase.json`, `.firebaserc`, `firestore.rules` : hébergement Firebase et règles de la base.
-- `outils/import-catalogue.html` et `outils/catalogue.json` : import du catalogue (233 pièces) dans Firestore.
+- `outils/import-catalogue.html` et `outils/catalogue.json` : import du catalogue (235 pièces) dans Firestore.
 - `.github/workflows/firebase.yml` : mise en ligne automatique sur Firebase à chaque modification.
 
 ## Mise en place sur Firebase (une seule fois)

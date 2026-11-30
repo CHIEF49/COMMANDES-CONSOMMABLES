@@ -231,5 +231,7 @@
 {"id": "cat_S8081211", "name": "KBIO5 Main Board V1", "device": "KBIO 5", "reference": "S8081211", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_S8081221", "name": "KBIO5 Main Board V2", "device": "KBIO 5", "reference": "S8081221", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_S8081311", "name": "KBIO5 Panel Assy V1", "device": "KBIO 5", "reference": "S8081311", "quantity": 1, "status": "catalogue", "urgent": false},
-{"id": "cat_S8081321", "name": "KBIO5 Panel Assy V2", "device": "KBIO 5", "reference": "S8081321", "quantity": 1, "status": "catalogue", "urgent": false}
+{"id": "cat_S8081321", "name": "KBIO5 Panel Assy V2", "device": "KBIO 5", "reference": "S8081321", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8201910", "name": "KBIO7 Carrier E", "device": "KBIO 7", "reference": "S8201910", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8201911", "name": "KBIO7 Carrier T", "device": "KBIO 7", "reference": "S8201911", "quantity": 1, "status": "catalogue", "urgent": false}
 ]
