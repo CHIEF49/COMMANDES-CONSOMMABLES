@@ -233,5 +233,10 @@
 {"id": "cat_S8081311", "name": "KBIO5 Panel Assy V1", "device": "KBIO 5", "reference": "S8081311", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_S8081321", "name": "KBIO5 Panel Assy V2", "device": "KBIO 5", "reference": "S8081321", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_S8201910", "name": "KBIO7 Carrier E", "device": "KBIO 7", "reference": "S8201910", "quantity": 1, "status": "catalogue", "urgent": false},
-{"id": "cat_S8201911", "name": "KBIO7 Carrier T", "device": "KBIO 7", "reference": "S8201911", "quantity": 1, "status": "catalogue", "urgent": false}
+{"id": "cat_S8201911", "name": "KBIO7 Carrier T", "device": "KBIO 7", "reference": "S8201911", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_E2ELE00319A001E", "name": "DUO/KBIO4 Level sensor board", "device": "KBIO 4", "reference": "E2ELE00319A001E", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_E2KIT08009E081B", "name": "KBIO4/KBIO4 DUO Solution de lavage Sol.2", "device": "KBIO 4", "reference": "E2KIT08009E081B", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_E2OPK08009E486B", "name": "KBIO4/KBIO4 DUO Solution de lavage Sol.2", "device": "KBIO 4", "reference": "E2OPK08009E486B", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_E2RPM07006A001B", "name": "KBIO4/DUO Wash station drying tip", "device": "KBIO 4", "reference": "E2RPM07006A001B", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_E2RPM10049A001A", "name": "KBIO4 Matched interf.filter 340nm ø10mm", "device": "KBIO 4", "reference": "E2RPM10049A001A", "quantity": 1, "status": "catalogue", "urgent": false}
 ]
