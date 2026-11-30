@@ -246,5 +246,8 @@
 {"id": "cat_I25051", "name": "I-Smart 30 LCD Panel", "device": "I-SMART", "reference": "I25051", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_I25082", "name": "I-Smart 30 Fan", "device": "I-SMART", "reference": "I25082", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_I2HZ5361", "name": "I-Smart30+ LCD Panel", "device": "I-SMART", "reference": "I2HZ5361", "quantity": 1, "status": "catalogue", "urgent": false},
-{"id": "cat_I2LVDS", "name": "I-Smart 30 LVDS Board", "device": "I-SMART", "reference": "I2LVDS", "quantity": 1, "status": "catalogue", "urgent": false}
+{"id": "cat_I2LVDS", "name": "I-Smart 30 LVDS Board", "device": "I-SMART", "reference": "I2LVDS", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_B7BIO05", "name": "Kimmuno 1 Barcode Module", "device": "KIMMUNO", "reference": "B7BIO05", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_B7I40272", "name": "Kimmuno 1 Écran", "device": "KIMMUNO", "reference": "B7I40272", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_B7P10351", "name": "Kimmuno 1 Sensor PCB", "device": "KIMMUNO", "reference": "B7P10351", "quantity": 1, "status": "catalogue", "urgent": false}
 ]
