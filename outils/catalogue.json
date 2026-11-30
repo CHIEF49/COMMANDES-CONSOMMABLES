@@ -72,8 +72,8 @@
 {"id": "cat_S8081611", "name": "KBIO5 Câble HRNS 4P L.185mm", "device": "KBIO 5", "reference": "S8081611", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_S8081621", "name": "KBIO5 Câble HRNS 6P L230mm", "device": "KBIO 5", "reference": "S8081621", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_S8110600", "name": "KBIO5 Power Supply", "device": "KBIO 5", "reference": "S8110600", "quantity": 1, "status": "catalogue", "urgent": false},
-{"id": "cat_S8110960", "name": "KBIO5 Rotor métal Tests unitaires", "device": "KBIO 5", "reference": "S8110960", "quantity": 1, "status": "catalogue", "urgent": false},
-{"id": "cat_S8110990", "name": "KBIO5 Cassette équilibrage", "device": "KBIO 5", "reference": "S8110990", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8110960", "name": "KBIO5/KBIO7 Rotor métal Tests unitaires", "device": "KBIO 5", "reference": "S8110960", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8110990", "name": "KBIO5/KBIO7 Cassette équilibrage", "device": "KBIO 5", "reference": "S8110990", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_T30018585", "name": "AIA360 Filter Tank", "device": "AiA 360", "reference": "T30018585", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_T30020107U", "name": "AIA360 Probe Tip", "device": "AiA 360", "reference": "T30020107U", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_T30020133", "name": "AIA360 Pip Board", "device": "AiA 360", "reference": "T30020133", "quantity": 1, "status": "catalogue", "urgent": false},
@@ -227,5 +227,9 @@
 {"id": "cat_N2T464D", "name": "KHEMA4 1-L-tube assy", "device": "KHEMA4", "reference": "N2T464D", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_N2UT7199101", "name": "KHEMA4 Liquid sensor board", "device": "KHEMA4", "reference": "N2UT7199101", "quantity": 1, "status": "catalogue", "urgent": false},
 {"id": "cat_N2UT7201", "name": "KHEMA4 HGB AMP Board", "device": "KHEMA4", "reference": "N2UT7201", "quantity": 1, "status": "catalogue", "urgent": false},
-{"id": "cat_N2UT7202", "name": "KHEMA4 HGB LED Board", "device": "KHEMA4", "reference": "N2UT7202", "quantity": 1, "status": "catalogue", "urgent": false}
+{"id": "cat_N2UT7202", "name": "KHEMA4 HGB LED Board", "device": "KHEMA4", "reference": "N2UT7202", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8081211", "name": "KBIO5 Main Board V1", "device": "KBIO 5", "reference": "S8081211", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8081221", "name": "KBIO5 Main Board V2", "device": "KBIO 5", "reference": "S8081221", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8081311", "name": "KBIO5 Panel Assy V1", "device": "KBIO 5", "reference": "S8081311", "quantity": 1, "status": "catalogue", "urgent": false},
+{"id": "cat_S8081321", "name": "KBIO5 Panel Assy V2", "device": "KBIO 5", "reference": "S8081321", "quantity": 1, "status": "catalogue", "urgent": false}
 ]
