@@ -20,6 +20,7 @@
   <p>Ajoute les pièces du fichier <code>catalogue.json</code> dans la base Firebase de l'application.
      Les pièces déjà présentes ne sont pas modifiées : vous pouvez relancer l'import sans risque.</p>
   <p><label>Mot de passe de l'équipe<br><input id="pwd" type="password" style="padding:9px 10px;border:1px solid #D8D8DE;border-radius:10px;font-size:14px;width:100%;box-sizing:border-box;margin:6px 0 12px"></label></p>
+  <p><label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#33345B"><input type="checkbox" id="names" style="margin-top:3px"> Mettre aussi à jour les noms des pièces déjà présentes (le nom du fichier remplace celui de la base)</label></p>
   <button id="go">Importer le catalogue</button>
   <div id="log"></div>
   <p><a href="../">← Retour à l'application</a></p>
@@ -39,9 +40,19 @@
       await firebase.auth().signInWithEmailAndPassword(window.FIREBASE_LOGIN_EMAIL, document.getElementById('pwd').value);
       const db = firebase.firestore();
       const list = await (await fetch('catalogue.json', { cache: 'no-store' })).json();
-      const existing = new Set((await db.collection('commandes').get()).docs.map(d => d.id));
+      const snap = await db.collection('commandes').get();
+      const existing = new Map(snap.docs.map(d => [d.id, d.data()]));
       const todo = list.filter(x => !existing.has(x.id));
       log(list.length + ' pièces dans le fichier, ' + (list.length - todo.length) + ' déjà présentes.');
+      if (document.getElementById('names').checked) {
+        const ren = list.filter(x => existing.has(x.id) && existing.get(x.id).name !== x.name);
+        for (let k = 0; k < ren.length; k += 400) {
+          const b = db.batch();
+          ren.slice(k, k + 400).forEach(x => b.update(db.collection('commandes').doc(x.id), { name: x.name }));
+          await b.commit();
+        }
+        log(ren.length + ' nom(s) mis à jour.');
+      }
       for (let k = 0; k < todo.length; k += 400) {
         const batch = db.batch();
         todo.slice(k, k + 400).forEach(({ id, ...data }) => batch.set(db.collection('commandes').doc(id), data));
