@@ -4,16 +4,20 @@ Application web d'une seule page pour gérer la liste de commande des consommabl
 
 ## Fonctionnement
 
-- **Catalogue** (à gauche) : toutes les pièces, avec recherche et filtres par fabricant. « + Ajouter » met une pièce dans la commande ; le crayon permet de la modifier ou de la supprimer.
-- **Commande en cours** (à droite) : quantité, mention « Urgent », retrait d'une pièce, bon de commande PDF.
-- **Vider la liste à commander** : remet en une fois toutes les pièces à commander dans le catalogue (avec confirmation).
-- Les pièces sont regroupées par fabricant (ELITECH, SKYLA, BIONOTE, TOSOH, EDIF, NIHON KOHDEN, URIT, Autres) puis par appareil.
-- **PDF liste** : exporte la liste affichée, avec logo, regroupée par fabricant, urgents en rouge.
+Interface dans le même style que l'appli GESTION-STOCK (en-tête KITVIA, bandeau bleu marine, pastilles et photos des machines).
+
+- **Commande** : la commande en cours, avec indicateurs (références, urgentes, quantité totale, machines), quantité, mention « Urgent », retrait (avec Annuler), ajout rapide par recherche, bon de commande PDF et « Vider la commande ».
+- **Catalogue** : toutes les pièces, recherche, filtre par machine et par fabricant, ajout à la commande avec choix de la quantité, création / modification / suppression de pièce.
+- **Machines** : les pièces regroupées par machine (classées par fabricant), pour préparer la commande appareil par appareil.
+- **Ctrl K** (ou la loupe) : recherche express pour ajouter une pièce de n'importe où.
+- Sur téléphone, barre de navigation en bas de l'écran.
 
 ## Fichiers
 
 - `index.html` : toute l'application (HTML, CSS, JavaScript ; logo du PDF intégré).
 - `logo.png` : logo KITVIA affiché dans l'en-tête et l'écran de connexion.
+- `images/machines/` : photos des machines (les mêmes que GESTION-STOCK).
+- `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` : icônes de l'appli.
 - `firebase-config.js` : la configuration Firebase du projet (à remplir).
 - `firebase.json`, `.firebaserc`, `firestore.rules` : hébergement Firebase et règles de la base.
 - `outils/import-catalogue.html` et `outils/catalogue.json` : import du catalogue (251 pièces) dans Firestore.
