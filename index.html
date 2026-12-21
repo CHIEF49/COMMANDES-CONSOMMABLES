@@ -594,6 +594,26 @@ body.on-cmd #v-cmd{margin-top:-66px}
 .pc .pq .sp{flex:1}
 .pc .qn{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:22px;min-width:34px;text-align:center}
 .famtag{font-size:12px;color:var(--muted);white-space:nowrap}
+/* logos des fabricants (toujours sur fond blanc, lisibles aussi en mode sombre) */
+.flogo{display:block;height:26px;width:auto;max-width:130px;object-fit:contain}
+.flogo.sq{height:32px}
+.fpill{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:3px 8px;vertical-align:middle}
+.fpill .flogo{height:24px;max-width:120px}
+.fpill .flogo.sq{height:30px}
+.chip.flg{min-height:40px}
+.chip.flg{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#1b1c31;padding:4px 12px}
+.chip.flg.on{background:#fff;color:#1b1c31;border-color:#33325a;box-shadow:inset 0 0 0 1.5px #33325a}
+@media (prefers-color-scheme:dark){ .chip.flg,.chip.flg.on{background:#fff;color:#1b1c31} .chip.flg.on{border-color:#76cbf4;box-shadow:0 0 0 2px #76cbf4} }
+.mlist .fam .fpill{padding:2px 6px;margin-left:-4px}
+.mlist .fam .flogo{height:24px;max-width:150px}
+.mlist .fam .flogo.sq{height:32px}
+.mlist .fam.txt{padding-top:12px}
+.mhero .fpill{align-self:flex-start;margin-bottom:4px}
+.mhero .fpill .flogo{height:26px;max-width:150px}
+.mhero .fpill .flogo.sq{height:34px}
+.mtile small .fpill{padding:2px 6px;margin-left:-6px}
+.mtile small .flogo{height:20px;max-width:110px}
+.mtile small .flogo.sq{height:26px}
 .stepper input{width:110px;text-align:center;font-family:Manrope,Inter,sans-serif;font-size:40px;font-weight:800;border:0;background:none;color:var(--ink);padding:0}
 .stepper input:focus{outline:2px solid var(--sky);border-radius:10px}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;margin:12px 2px 4px}
@@ -726,6 +746,12 @@ body.on-cmd #v-cmd{margin-top:-66px}
   const FAM = { 'AiA 360': 'TOSOH', 'KBIO 4': 'EDIF', 'KBIO 6': 'EDIF', 'KHEMA4': 'NIHON KOHDEN', 'PROVET': 'ELITECH', 'KBIO 5': 'SKYLA', 'KBIO 7': 'SKYLA', 'KIMMUNO': 'BIONOTE', 'M10': 'BIONOTE', 'I-SMART': 'I-SENS', 'KHEMA 6': 'URIT' };
   const FAM_ORDER = ['ELITECH', 'SKYLA', 'BIONOTE', 'I-SENS', 'TOSOH', 'EDIF', 'NIHON KOHDEN', 'URIT', 'Autres'];
   const FAM_LABEL = { 'ELITECH': 'Elitech', 'SKYLA': 'Skyla', 'BIONOTE': 'Bionote', 'I-SENS': 'I-Sens', 'TOSOH': 'Tosoh', 'EDIF': 'Edif', 'NIHON KOHDEN': 'Nihon Kohden', 'URIT': 'Urit', 'Autres': 'Autres' };
+  const FAM_LOGO = { 'ELITECH': 'images/fabricants/elitech.png', 'SKYLA': 'images/fabricants/skyla.png', 'BIONOTE': 'images/fabricants/bionote.png', 'I-SENS': 'images/fabricants/i-sens.png', 'TOSOH': 'images/fabricants/tosoh.png', 'EDIF': 'images/fabricants/edif.png', 'NIHON KOHDEN': 'images/fabricants/nihon-kohden.png', 'URIT': 'images/fabricants/urit.png' };
+  const FAM_SQ = { 'EDIF': 1, 'TOSOH': 1 };   // logos presque carrés : affichés un peu plus grands
+  // Logo du fabricant (texte pour « Autres » ou si le logo manque)
+  const famMark = (f, pill) => FAM_LOGO[f]
+    ? (pill === false ? '' : '<span class="fpill">') + '<img class="flogo' + (FAM_SQ[f] ? ' sq' : '') + '" src="' + FAM_LOGO[f] + '" alt="' + esc(FAM_LABEL[f]) + '" title="' + esc(FAM_LABEL[f]) + '">' + (pill === false ? '' : '</span>')
+    : esc(FAM_LABEL[f] || f);
   const famOf = i => FAM[i.device] || 'Autres';
   const devRank = d => { const k = DEVICES.indexOf(d || ''); return k < 0 ? 999 : k; };
   const byFam = (a, b) => FAM_ORDER.indexOf(famOf(a)) - FAM_ORDER.indexOf(famOf(b)) || devRank(a.device) - devRank(b.device) || (a.name || '').localeCompare(b.name || '', 'fr');
@@ -833,7 +859,7 @@ body.on-cmd #v-cmd{margin-top:-66px}
     const ds = devices().filter(o => o.cmd);
     $('cmd-mach-wrap').hidden = !ds.length;
     $('cmd-mach').innerHTML = ds.map(o =>
-      '<button type="button" class="mtile" data-goto="mach" data-dev="' + esc(o.d) + '"><span class="mt">' + badge(o.d) + '<span><b>' + esc(o.d) + '</b><small>' + esc(FAM_LABEL[FAM[o.d] || 'Autres']) + '</small></span></span>' +
+      '<button type="button" class="mtile" data-goto="mach" data-dev="' + esc(o.d) + '"><span class="mt">' + badge(o.d) + '<span><b>' + esc(o.d) + '</b><small>' + famMark(FAM[o.d] || 'Autres') + '</small></span></span>' +
       '<span class="st ' + (o.urg ? 'bad' : 'ok') + '">' + plural(o.cmd, 'pièce') + ' à commander' + (o.urg ? ' · ' + o.urg + ' urgente' + (o.urg > 1 ? 's' : '') : '') + '</span></button>'
     ).join('');
     renderQuick();
@@ -860,7 +886,9 @@ body.on-cmd #v-cmd{margin-top:-66px}
     $('c-dev').innerHTML = '<option value="">Toutes les machines</option>' + dl_.map(o => '<option' + (o.d === cDev ? ' selected' : '') + '>' + esc(o.d) + '</option>').join('');
     const n = {}; items.forEach(i => { const f = famOf(i); n[f] = (n[f] || 0) + 1; });
     $('c-fam').innerHTML = [['all', 'Tous', items.length]].concat(FAM_ORDER.filter(f => f !== 'Autres' || n[f]).map(f => [f, FAM_LABEL[f], n[f] || 0]))
-      .map(([k, l, c]) => '<button type="button" class="chip' + (k === cFam ? ' on' : '') + '" data-fam="' + esc(k) + '" aria-pressed="' + (k === cFam) + '">' + esc(l) + '<span class="cn">' + c + '</span></button>').join('');
+      .map(([k, l, c]) => FAM_LOGO[k]
+        ? '<button type="button" class="chip flg' + (k === cFam ? ' on' : '') + '" data-fam="' + esc(k) + '" aria-pressed="' + (k === cFam) + '" aria-label="' + esc(l) + ' (' + c + ')">' + famMark(k, false) + '<span class="cn">' + c + '</span></button>'
+        : '<button type="button" class="chip' + (k === cFam ? ' on' : '') + '" data-fam="' + esc(k) + '" aria-pressed="' + (k === cFam) + '">' + esc(l) + '<span class="cn">' + c + '</span></button>').join('');
     const t = norm(cTerm.trim());
     const l = items.filter(i => (cFam === 'all' || famOf(i) === cFam) && (!cDev || (i.device || 'Sans machine') === cDev) && match(i, t)).sort(byFam);
     if (!loaded) { $('c-body').innerHTML = '<tr><td class="empty" colspan="6">Chargement…</td></tr>'; return; }
@@ -870,7 +898,7 @@ body.on-cmd #v-cmd{margin-top:-66px}
       '<td class="c-ref"><span class="mono">' + esc(i.reference || '—') + '</span><span class="show-m"> · ' + esc(i.device || '—') + '</span></td>' +
       '<td class="c-name"><span class="nmw">' + badge(i.device, 'xs') + '<span>' + esc(i.name) + '</span></span>' + (i.note ? '<div class="hint">' + esc(i.note) + '</div>' : '') + '</td>' +
       '<td class="hide-m">' + dotDev(i.device) + '</td>' +
-      '<td class="hide-m famtag c-tag">' + esc(FAM_LABEL[famOf(i)]) + '</td>' +
+      '<td class="hide-m famtag c-tag">' + famMark(famOf(i)) + '</td>' +
       '<td class="c-st">' + addBtn(i) + '</td>' +
       '<td class="c-act"><button type="button" class="rowbtn" data-act="edit" aria-label="Modifier ' + esc(i.name) + '" ' + ro() + '>' + ICON_EDIT + '</button></td></tr>'
     ).join('');
@@ -882,7 +910,7 @@ body.on-cmd #v-cmd{margin-top:-66px}
     if (!mSel || !ds.some(o => o.d === mSel)) mSel = (ds.find(o => o.cmd) || ds[0]).d;
     let lastF = null;
     $('m-list').innerHTML = ds.map(o => {
-      const f = FAM[o.d] || 'Autres', h = f !== lastF ? '<div class="fam">' + esc(FAM_LABEL[f]) + '</div>' : ''; lastF = f;
+      const f = FAM[o.d] || 'Autres', h = f !== lastF ? '<div class="fam' + (FAM_LOGO[f] ? '' : ' txt') + '">' + famMark(f) + '</div>' : ''; lastF = f;
       return h + '<button type="button" class="mbtn' + (o.d === mSel ? ' on' : '') + '" data-dev="' + esc(o.d) + '" style="--mc:' + mcol(o.d) + '">' + badge(o.d, 'sm') + '<span class="nm">' + esc(o.d) + '</span>' +
         (o.cmd ? '<span class="go" title="À commander">' + o.cmd + '</span>' : '') + '<span class="c" title="Références">' + o.refs + '</span></button>';
     }).join('');
@@ -892,7 +920,7 @@ body.on-cmd #v-cmd{margin-top:-66px}
     $('m-main').innerHTML =
       '<div class="mhero" style="background:' + mcol(mSel) + '">' +
       '<span class="mh-ph" style="color:' + mcol(mSel) + ';cursor:default">' + (ph ? '<img src="' + ph + '" alt="">' : esc(msh(mSel))) + '</span>' +
-      '<span class="mh-t"><span>' + esc(FAM_LABEL[FAM[mSel] || 'Autres']) + '</span><h2>' + esc(mSel) + '</h2><span>' + (o.cmd ? plural(o.cmd, 'pièce') + ' dans la commande en cours.' : 'Aucune pièce de cette machine dans la commande.') + '</span></span>' +
+      '<span class="mh-t">' + (FAM_LOGO[FAM[mSel]] ? famMark(FAM[mSel]) : '<span>' + esc(FAM_LABEL[FAM[mSel] || 'Autres']) + '</span>') + '<h2>' + esc(mSel) + '</h2><span>' + (o.cmd ? plural(o.cmd, 'pièce') + ' dans la commande en cours.' : 'Aucune pièce de cette machine dans la commande.') + '</span></span>' +
       '<span class="mh-k"><span><small>Références</small><b>' + o.refs + '</b></span><span class="w"><small>À commander</small><b' + (o.urg ? ' class="bad"' : '') + '>' + o.cmd + '</b></span></span></div>' +
       '<div class="chead2" style="margin:0"><h2 class="sec">Pièces de rechange</h2><button class="btn primary sm" type="button" id="m-add" ' + ro() + '>+ Pièce pour ' + esc(mSel) + '</button></div>' +
       '<div class="grid-cards">' + l.map(i =>

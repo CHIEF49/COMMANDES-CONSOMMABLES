@@ -16,7 +16,8 @@ Interface dans le même style que l'appli GESTION-STOCK (en-tête KITVIA, bandea
 
 - `index.html` : toute l'application (HTML, CSS, JavaScript ; logo du PDF intégré).
 - `logo.png` : logo KITVIA affiché dans l'en-tête et l'écran de connexion.
-- `images/machines/` : photos des machines (les mêmes que GESTION-STOCK).
+- `images/machines/` : photos des machines.
+- `images/fabricants/` : logos des fabricants (filtres du catalogue, liste et fiche des machines).
 - `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` : icônes de l'appli.
 - `firebase-config.js` : la configuration Firebase du projet (à remplir).
 - `firebase.json`, `.firebaserc`, `firestore.rules` : hébergement Firebase et règles de la base.
