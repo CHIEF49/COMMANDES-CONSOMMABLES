@@ -8,6 +8,10 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Commandes">
+<meta name="application-name" content="Commandes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -1249,7 +1253,15 @@ body.on-cmd #v-cmd{margin-top:-66px}
         () => { clearTimeout(tmo); loaded = true; setStatus('Déconnecté', 'err'); banner('La connexion à la liste a été interrompue. Rechargez la page.'); render(); });
     } catch (e) { loaded = true; banner('Impossible de charger la liste.'); render(); }
   }
+  // Raccourcis de l'appli installée (#commande, #catalogue, #machines), sinon le dernier onglet utilisé
+  const HASH = { commande: 'cmd', catalogue: 'cat', machines: 'mach' };
   let t0 = 'cmd'; try { t0 = localStorage.getItem('cc-tab') || 'cmd'; } catch (e) {}
+  const h = (location.hash || '').slice(1); if (HASH[h]) t0 = HASH[h];
+  // Installation sur PC et téléphone (hors claude.ai)
+  let top = true; try { top = window.self === window.top; } catch (e) { top = false; }
+  if (top && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
   go(['cmd', 'cat', 'mach'].includes(t0) ? t0 : 'cmd');
   boot();
 })();

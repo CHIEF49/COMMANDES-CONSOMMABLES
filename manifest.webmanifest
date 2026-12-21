@@ -1,0 +1,22 @@
+{
+  "name": "Atelier Fabien — Commandes consommables",
+  "short_name": "Commandes",
+  "description": "Liste de commande des consommables de l'atelier KITVIA",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#33325a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Commande en cours", "short_name": "Commande", "url": "./#commande", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Catalogue", "short_name": "Catalogue", "url": "./#catalogue", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Machines", "short_name": "Machines", "url": "./#machines", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

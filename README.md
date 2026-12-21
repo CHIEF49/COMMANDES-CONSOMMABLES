@@ -18,7 +18,9 @@ Interface dans le même style que l'appli GESTION-STOCK (en-tête KITVIA, bandea
 - `logo.png` : logo KITVIA affiché dans l'en-tête et l'écran de connexion.
 - `images/machines/` : photos des machines.
 - `images/fabricants/` : logos des fabricants (filtres du catalogue, liste et fiche des machines).
-- `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` : icônes de l'appli.
+- `logo-appli.svg` (source) et `logo-appli-1024.png` : logo de l'appli (cercle KITVIA + chariot de commande).
+- `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` : icônes de l'appli (onglet, bureau, écran d'accueil du téléphone).
+- `manifest.webmanifest` et `sw.js` : installation de l'appli sur PC et téléphone, ouverture sans réseau.
 - `firebase-config.js` : la configuration Firebase du projet (à remplir).
 - `firebase.json`, `.firebaserc`, `firestore.rules` : hébergement Firebase et règles de la base.
 - `outils/import-catalogue.html` et `outils/catalogue.json` : import du catalogue (251 pièces) dans Firestore.
