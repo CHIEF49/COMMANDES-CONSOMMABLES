@@ -1093,10 +1093,30 @@ body.on-cmd #v-cmd{margin-top:-66px}
   }
 
   /* ---------- PDF ---------- */
+  // Logos des fabricants convertis en images pour le PDF (chargés une fois, sur fond blanc)
+  let pdfLogos = null;
+  function loadPdfLogos() {
+    if (pdfLogos) return pdfLogos;
+    pdfLogos = Promise.all(Object.entries(FAM_LOGO).map(([f, src]) => new Promise(ok => {
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0);
+          ok([f, { data: c.toDataURL('image/jpeg', 0.92), ratio: im.naturalWidth / im.naturalHeight }]);
+        } catch (e) { ok([f, null]); }
+      };
+      im.onerror = () => ok([f, null]);
+      im.src = src;
+    }))).then(a => Object.fromEntries(a.filter(x => x[1])));
+    return pdfLogos;
+  }
+
   async function pdf() {
     if (!window.jspdf) { banner('Le PDF n’est pas disponible pour le moment. Rechargez la page.'); return; }
     const l = cmdItems().sort(byFam);
     if (!l.length) return;
+    let logos = {}; try { logos = await loadPdfLogos(); } catch (e) {}
     const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
     const P = [51, 50, 90], W = 210, H = 297;
     const fit = (t, w) => { t = String(t || ''); while (t.length > 1 && doc.getTextWidth(t) > w) t = t.slice(0, -1); return t; };
@@ -1120,13 +1140,22 @@ body.on-cmd #v-cmd{margin-top:-66px}
     l.forEach((i, n) => {
       const f = famOf(i);
       if (f !== lastFam) {
-        if (y > H - 40) { doc.addPage(); y = 20; head(); }
-        y += 3;
-        doc.setFillColor(...P); doc.rect(14, y - 5.5, W - 28, 8, 'F');
+        if (y > H - 42) { doc.addPage(); y = 20; head(); }
+        y += 4;
+        const lg = logos[f];
+        doc.setFillColor(...P); doc.rect(14, y - 6.5, W - 28, 10, 'F');
         doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
         const devs = [...new Set(l.filter(x => famOf(x) === f).map(x => x.device || 'Sans appareil'))].join(' / ');
-        doc.text(fit(f + '  —  ' + devs, W - 32), 16, y);
-        y += 10; lastFam = f;
+        if (lg) {
+          // cartouche blanc avec le logo du fabricant, puis les machines
+          const lh = FAM_SQ[f] ? 8 : 6.4, lw = Math.min(40, lh * lg.ratio), bw = lw + 4;
+          doc.setFillColor(255, 255, 255); doc.roundedRect(15, y - 5.8, bw, 8.6, 1.2, 1.2, 'F');
+          try { doc.addImage(lg.data, 'JPEG', 17, y - 1.5 - lh / 2, lw, lh); } catch (e) {}
+          doc.text(fit(devs, W - 32 - bw - 4), 15 + bw + 4, y);
+        } else {
+          doc.text(fit(FAM_LABEL[f] + '  —  ' + devs, W - 32), 16, y);
+        }
+        y += 11; lastFam = f;
       }
       if (y > H - 22) { doc.addPage(); y = 20; head(); }
       doc.setFont('helvetica', i.urgent ? 'bold' : 'normal'); doc.setFontSize(10);
