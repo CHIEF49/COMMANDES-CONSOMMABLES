@@ -6,7 +6,7 @@ Application web d'une seule page pour gérer la liste de commande des consommabl
 
 Interface dans le même style que l'appli GESTION-STOCK (en-tête KITVIA, bandeau bleu marine, pastilles et photos des machines).
 
-- **Commande** : la commande en cours, avec indicateurs (références, urgentes, quantité totale, machines), quantité, mention « Urgent », retrait (avec Annuler), ajout rapide par recherche, bon de commande PDF et « Vider la commande ».
+- **Commande** : la commande en cours, avec indicateurs (références, quantité totale, machines), quantité, retrait (avec Annuler), ajout rapide par recherche, bon de commande PDF et « Vider la commande ».
 - **Catalogue** : toutes les pièces, recherche, filtre par machine et par fabricant, ajout à la commande avec choix de la quantité, création / modification / suppression de pièce.
 - **Machines** : les pièces regroupées par machine (classées par fabricant), pour préparer la commande appareil par appareil.
 - **Ctrl K** (ou la loupe) : recherche express pour ajouter une pièce de n'importe où.
