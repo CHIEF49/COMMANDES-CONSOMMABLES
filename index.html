@@ -570,6 +570,7 @@ body.on-cmd .wrap{padding-top:0}
 body.on-cmd #v-cmd{margin-top:-66px}
 @media (max-width:760px){ body.on-cmd #v-cmd{margin-top:-62px} }
 .kpi .v.go{color:var(--info)}
+@media (max-width:760px){ #kpis .kpi:last-child{grid-column:1 / -1} }
 .urg{border:1.5px solid var(--line);background:var(--panel);border-radius:20px;padding:3px 11px;min-height:30px;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
 .urg:hover{border-color:var(--muted)}
 .urg.on{background:var(--bad-soft);border-color:var(--bad-soft);color:var(--bad)}
@@ -845,7 +846,6 @@ body.on-cmd #v-cmd{margin-top:-66px}
     $('clear').disabled = !l.length || !!ro();
     $('kpis').innerHTML =
       '<div class="kpi"><span class="l">À commander</span><span class="v go">' + l.length + '</span><span class="l">' + (l.length > 1 ? 'références' : 'référence') + '</span></div>' +
-      '<div class="kpi"><span class="l">Urgentes</span><span class="v' + (u ? ' bad' : '') + '"' + (u ? ' style="color:var(--bad)"' : '') + '>' + u + '</span><span class="l">en tête du bon de commande</span></div>' +
       '<div class="kpi"><span class="l">Quantité totale</span><span class="v">' + q + '</span><span class="l">pièces à recevoir</span></div>' +
       '<div class="kpi"><span class="l">Machines</span><span class="v">' + nd + '</span><span class="l">concernées par la commande</span></div>';
     if (!loaded) { $('cmd-list').innerHTML = '<div class="ok-banner">Chargement…</div>'; }
