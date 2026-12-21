@@ -805,6 +805,8 @@ body.on-cmd #v-cmd{margin-top:-66px}
   function cmdItems() { return items.filter(inCmd).sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || byFam(a, b)); }
   function devices() {
     const m = new Map();
+    // toutes les machines rattachées à un fabricant apparaissent, même sans pièce (ex. KHEMA 6 chez Urit)
+    Object.keys(FAM).forEach(d => m.set(d, { d, refs: 0, cmd: 0, urg: 0 }));
     items.forEach(i => { const d = i.device || 'Sans machine'; const o = m.get(d) || { d, refs: 0, cmd: 0, urg: 0 }; o.refs++; if (inCmd(i)) { o.cmd++; if (i.urgent) o.urg++; } m.set(d, o); });
     return [...m.values()].sort((a, b) => FAM_ORDER.indexOf(FAM[a.d] || 'Autres') - FAM_ORDER.indexOf(FAM[b.d] || 'Autres') || devRank(a.d) - devRank(b.d) || a.d.localeCompare(b.d, 'fr'));
   }
@@ -923,6 +925,7 @@ body.on-cmd #v-cmd{margin-top:-66px}
       '<span class="mh-t">' + (FAM_LOGO[FAM[mSel]] ? famMark(FAM[mSel]) : '<span>' + esc(FAM_LABEL[FAM[mSel] || 'Autres']) + '</span>') + '<h2>' + esc(mSel) + '</h2><span>' + (o.cmd ? plural(o.cmd, 'pièce') + ' dans la commande en cours.' : 'Aucune pièce de cette machine dans la commande.') + '</span></span>' +
       '<span class="mh-k"><span><small>Références</small><b>' + o.refs + '</b></span><span class="w"><small>À commander</small><b' + (o.urg ? ' class="bad"' : '') + '>' + o.cmd + '</b></span></span></div>' +
       '<div class="chead2" style="margin:0"><h2 class="sec">Pièces de rechange</h2><button class="btn primary sm" type="button" id="m-add" ' + ro() + '>+ Pièce pour ' + esc(mSel) + '</button></div>' +
+      (l.length ? '' : '<div class="ok-banner card">Aucune pièce enregistrée pour ' + esc(mSel) + '. Ajoutez-en avec « + Pièce pour ' + esc(mSel) + ' ».</div>') +
       '<div class="grid-cards">' + l.map(i =>
         '<div class="pc' + (inCmd(i) ? ' in' : '') + '" data-id="' + esc(i.id) + '"><div class="top"><span class="mono" style="color:var(--muted)">' + esc(i.reference || '—') + '</span>' +
         (inCmd(i) ? (i.urgent ? '<span class="tag t-bad">Urgent</span>' : '<span class="tag t-info">À commander</span>') : '') + '</div>' +
