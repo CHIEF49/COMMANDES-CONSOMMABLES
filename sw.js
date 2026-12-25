@@ -2,7 +2,7 @@
 // - Fichiers de l'appli : réseau d'abord (pour recevoir les mises à jour), copie locale si hors ligne.
 // - Bibliothèques externes (Firebase, polices, PDF) : copie locale d'abord, mise à jour en arrière-plan.
 // Les données (catalogue, commande) ne passent pas par ici : elles restent dans Firebase.
-const VERSION = "commandes-v2";
+const VERSION = "commandes-v3";
 const SHELL = [
   "./", "./index.html", "./firebase-config.js", "./logo.png", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon.ico", "./favicon-32.png"
